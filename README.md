@@ -21,6 +21,23 @@ A Gutenberg block for soli.nl that turns a selection from the media library into
 
 Only attachment ids are trusted from saved content. `render.php` resolves URLs, alt text and captions at render time, so regenerated or edited media shows up without re-saving the post.
 
+### Who sees which image
+
+The carousel skips an image the visitor may not see, the same way the REST API does. A private attachment needs read access to the attachment. An image attached to a post needs read access to that post, so an image on a draft, a private post or a post the visitor cannot read stays out of the page. Unattached images and images on public posts show for everyone.
+
+`render.php` decides this with `is_post_publicly_viewable()` and `current_user_can( 'read_post', ... )`. A plugin that registers a members-only post type as `public` and publishes it, then hides it behind its own login or capability check, passes the first test, so it has to hook the filter:
+
+```php
+add_filter( 'soli_image_carousel_can_show_attachment', function ( $can, $attachment_id, $parent ) {
+	if ( $parent && 'soli_mededeling' === $parent->post_type && ! is_user_logged_in() ) {
+		return false;
+	}
+	return $can;
+}, 10, 3 );
+```
+
+`$parent` is the parent `WP_Post`, or `null` for an unattached image.
+
 ## Development
 
 ```bash

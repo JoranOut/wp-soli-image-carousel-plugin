@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $soli_carousel_ids = array();
 foreach ( (array) ( $attributes['images'] ?? array() ) as $soli_carousel_item ) {
 	$soli_carousel_id = absint( is_array( $soli_carousel_item ) ? ( $soli_carousel_item['id'] ?? 0 ) : $soli_carousel_item );
-	if ( $soli_carousel_id && 'attachment' === get_post_type( $soli_carousel_id ) && wp_attachment_is_image( $soli_carousel_id ) ) {
+	if ( $soli_carousel_id && 'attachment' === get_post_type( $soli_carousel_id ) && wp_attachment_is_image( $soli_carousel_id ) && \Soli\ImageCarousel\can_show_attachment( $soli_carousel_id ) ) {
 		$soli_carousel_ids[] = $soli_carousel_id;
 	}
 }

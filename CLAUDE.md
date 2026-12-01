@@ -7,6 +7,7 @@ Gutenberg block `soli/image-carousel`: a media-library selection rendered as a c
 ```
 soli-image-carousel-plugin.php   plugin header, constants, GitHub updater config
 inc/blocks.php                   registers build/blocks-manifest.php, loads translations
+inc/visibility.php               can_show_attachment(): may the visitor see this image
 src/image-carousel/              @wordpress/create-block source (block.json, edit.js, render.php, view.js, scss)
 build/                           gitignored; `npm run build` output, what the plugin actually loads
 e2e/                             Playwright suite (helpers, media upload helper, CPT mu-plugin)
@@ -19,6 +20,7 @@ e2e/                             Playwright suite (helpers, media upload helper,
 - **Fullscreen** uses `requestFullscreen` when available. Otherwise it toggles `.is-fullscreen` (fixed overlay) and reparents the root to `<body>` so a transformed or contained ancestor cannot clip it, restoring the original position on exit. The scroll-lock class on `<html>` is owned by a module-level variable, so several carousels on one page do not clobber each other.
 - **Dots and thumbnails are plain buttons** with `aria-current` and a roving `tabIndex`, not an ARIA tab pattern. Arrow keys move both the slide and focus.
 - **Missing media.** `render.php` drops ids that are no longer image attachments and, when nothing is left, prints a notice only to users who can edit the post. The editor marks such tiles `is-missing` and counts them separately.
+- **Visibility.** `render.php` also drops ids that `Soli\ImageCarousel\can_show_attachment()` rejects: a private attachment the visitor cannot read, or an image whose parent post is neither publicly viewable nor readable by the visitor. The `soli_image_carousel_can_show_attachment` filter lets plugins with public-but-members-only post types veto an image; the e2e mu-plugin uses it for a parent titled `E2E members only`.
 - **Attributes:** `images` (array of `{id,url,alt}`), `showThumbnails`, `showCaptions`, `showDownload`, `aspectRatio` (`16/9`, `4/3`, `3/2`, `1/1`, `auto`).
 
 ## Testing
