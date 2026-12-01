@@ -321,3 +321,6 @@ wp-config.php
 playwright-report/
 test-results/
 artifacts/
+
+# Release zips built by publish.js
+/*.zip
