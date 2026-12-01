@@ -30,6 +30,7 @@ e2e/                             Playwright suite (helpers, media upload helper,
 - The editor canvas is an iframe (`iframe[name="editor-canvas"]`); locate blocks through it.
 - `e2e/media.js` uploads generated PNGs via REST so tests never depend on fixtures.
 - `.wp-env.json` maps `e2e/mu-plugins/soli-e2e-cpt.php` into mu-plugins to register the `soli_e2e_cpt` post type used by the custom-post-type test.
+- `e2e/fixtures/mu-plugins/` holds the GitHub mock (`mock-github-releases.php`) and `updater-probe.php`, used by `updater-hardening.spec.js`. They are mapped under `env.tests` only, so the dev site and the zip never see them. Specs derive the plugin folder from the checkout name, because wp-env names it after the directory.
 - The PHP-diagnostics assertion was proven on 2026-09-13 by injecting an undefined variable into `render.php`: 5 failures before revert, 5 passes after.
 
 ## Conventions
