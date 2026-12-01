@@ -23,8 +23,6 @@ define('SOLI_IMAGE_CAROUSEL__PLUGIN_VERSION', "1.0.0");
 
 add_action('init', function () {
 
-	if (!defined('WP_GITHUB_FORCE_UPDATE')) define('WP_GITHUB_FORCE_UPDATE', true);
-
 	if (is_admin()) { // note the use of is_admin() to double check that this is happening in the admin
 
 		$config = array(

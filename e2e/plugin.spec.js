@@ -1,6 +1,7 @@
 /**
  * Plugin activation and block registration.
  */
+const path = require( 'path' );
 const { test, expect } = require( '@playwright/test' );
 const { loginAsAdmin, loginAndGetNonce, authenticatedRest, expectNoPhpDiagnostics } = require( './helpers' );
 
@@ -8,7 +9,12 @@ test.describe( 'Soli Image Carousel plugin', () => {
 	test( 'is active and renders the plugins screen without PHP errors', async ( { page } ) => {
 		await loginAsAdmin( page );
 		await page.goto( '/wp-admin/plugins.php' );
-		const row = page.locator( 'tr[data-slug="soli-image-carousel-plugin"], tr[data-plugin="wp-soli-image-carousel-plugin/soli-image-carousel-plugin.php"]' );
+		// wp-env names the plugin folder after the checkout. The mocked GitHub
+		// release can add an update row with the same data-plugin.
+		const folder = path.basename( path.resolve( __dirname, '..' ) );
+		const row = page.locator(
+			`tr[data-plugin="${ folder }/soli-image-carousel-plugin.php"]:not(.plugin-update-tr)`
+		);
 		await expect( row ).toHaveCount( 1 );
 		await expect( row ).toHaveClass( /active/ );
 		await expectNoPhpDiagnostics( page );
