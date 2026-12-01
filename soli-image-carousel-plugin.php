@@ -16,6 +16,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 require_once 'updater.php';
 require_once 'inc/blocks.php';
+require_once 'inc/visibility.php';
 
 define('SOLI_IMAGE_CAROUSEL__PLUGIN_DIR_PATH', plugin_dir_path(__FILE__));
 define('SOLI_IMAGE_CAROUSEL__PLUGIN_DIR_URL', plugin_dir_url(__FILE__));
